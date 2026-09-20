@@ -1,0 +1,53 @@
+{
+  "title": "Vegan Fried Green Tomatoes",
+  "slug": "vegan-fried-green-tomatoes",
+  "type": "dinner",
+  "image_url": "images/vegan-fried-green-tomatoes.jpg",
+  "image_alt": "Golden fried green tomato slices with remoulade sauce",
+  "source_url": "https://veganrunnereats.com/15857/vegan-fried-green-tomatoes/",
+  "source_label": "Original recipe: Vegan Runner Eats",
+  "prep_min": 15,
+  "cook_min": 10,
+  "servings": 4,
+  "tags": "Vegan",
+  "card_tag": "",
+  "modifications": [],
+  "ingredient_groups": [
+    {
+      "label": "Fried Green Tomatoes",
+      "items": [
+        {"amount": "3 large", "name": "unripe green tomatoes", "modified": false},
+        {"amount": "¾ cup", "name": "unsweetened almond milk (soy or oat milk for nut-free)", "modified": false},
+        {"amount": "¾ cup", "name": "cornmeal", "modified": false},
+        {"amount": "½ cup", "name": "all-purpose flour (or gluten-free flour)", "modified": false},
+        {"amount": "1 tsp", "name": "paprika", "modified": false},
+        {"amount": "1 tsp", "name": "dried thyme", "modified": false},
+        {"amount": "1 tsp", "name": "granulated garlic", "modified": false},
+        {"amount": "½ tsp", "name": "granulated onion", "modified": false},
+        {"amount": "to taste", "name": "salt and pepper", "modified": false},
+        {"amount": "3–4 Tbsp", "name": "high-heat oil for frying (avocado oil recommended)", "modified": false}
+      ]
+    },
+    {
+      "label": "Vegan Remoulade Sauce",
+      "items": [
+        {"amount": "¾ cup", "name": "vegan mayo", "modified": false},
+        {"amount": "2 tsp", "name": "capers, finely chopped", "modified": false},
+        {"amount": "½ tsp", "name": "Louisiana-style hot sauce", "modified": false},
+        {"amount": "¼ tsp", "name": "Dijon mustard", "modified": false},
+        {"amount": "1 tsp", "name": "fresh lemon juice", "modified": false},
+        {"amount": "½ tsp", "name": "paprika", "modified": false},
+        {"amount": "½ tsp", "name": "granulated garlic", "modified": false}
+      ]
+    }
+  ],
+  "steps": [
+    "Slice the tomatoes into ⅓–½ inch thick slices.",
+    "Mix the flour with the paprika, thyme, granulated garlic, granulated onion, salt, and pepper in a shallow bowl. Pour the milk into a small bowl, and spread the cornmeal on a large platter.",
+    "Coat each tomato slice in the flour mixture, dip in the milk, then coat thoroughly in cornmeal. Set the breaded slices on a platter.",
+    "Stovetop: heat 3–4 tablespoons of oil in a large skillet over medium heat. Cook 3–4 breaded slices per batch for 4–5 minutes per side until golden brown. Repeat in batches and drain on a cooling rack.",
+    "Air fryer (basket-style): lightly oil both sides of the breaded slices. Place 3–4 slices in the basket with space between them. Cook at 400°F for 10–12 minutes, then flip and cook 5–7 minutes more.",
+    "For the remoulade: mix the finely chopped capers with the mayo, hot sauce, mustard, lemon juice, paprika, and granulated garlic. Serve the tomatoes hot with the sauce."
+  ],
+  "nutrition": null
+}
