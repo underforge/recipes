@@ -342,6 +342,7 @@
       <span class="ctrl-sep">·</span>
       <button class="ctrl-btn scale-btn" data-scale="0.5">½×</button>
       <button class="ctrl-btn scale-btn active" data-scale="1">1×</button>
+      <button class="ctrl-btn scale-btn" data-scale="1.5">1½×</button>
       <button class="ctrl-btn scale-btn" data-scale="2">2×</button>
     </div>
 
@@ -465,28 +466,28 @@
 
       function fmt(n) {
         if (n <= 0) return '0';
+        if (n >= 10) return String(Math.round(n));
         var nice = [[1/8,'⅛'],[1/4,'¼'],[1/3,'⅓'],[3/8,'⅜'],[1/2,'½'],[5/8,'⅝'],[2/3,'⅔'],[3/4,'¾'],[7/8,'⅞']];
         var whole = Math.floor(n), frac = n - whole;
         if (frac < 0.04) return String(whole);
+        if (frac > 0.96) return String(whole + 1);
+        var best = null, bestDiff = 0.05;
         for (var i = 0; i < nice.length; i++) {
-          if (Math.abs(frac - nice[i][0]) < 0.05) return (whole > 0 ? whole : '') + nice[i][1];
+          var diff = Math.abs(frac - nice[i][0]);
+          if (diff < bestDiff) { best = nice[i][1]; bestDiff = diff; }
         }
+        if (best) return (whole > 0 ? whole : '') + best;
         return n.toFixed(1);
       }
 
+      // Scale every numeric token in the amount, so ranges ("3½ to 4",
+      // "½–1") and metric parentheticals ("(438–500g)") all stay in sync.
       function scaleAmt(orig, factor) {
-        if (!orig.trim()) return orig;
-        // Handle ranges like "½–1" or "1-2"
-        var rm = orig.match(/^(.+?)\s*[–\-]\s*(\S+)(.*)/);
-        if (rm) {
-          var a = parse(rm[1]), b = parse(rm[2]);
-          if (a !== null && b !== null) return fmt(a * factor) + '–' + fmt(b * factor) + rm[3];
-        }
-        var m = orig.match(/^(\d+\s*[½¼¾⅓⅔⅛⅜⅝⅞]|[½¼¾⅓⅔⅛⅜⅝⅞]|\d+\.?\d*)/);
-        if (!m) return orig;
-        var num = parse(m[1]);
-        if (num === null) return orig;
-        return fmt(num * factor) + orig.slice(m[1].length);
+        if (!orig.trim() || factor === 1) return orig;
+        return orig.replace(/\d+\s*[½¼¾⅓⅔⅛⅜⅝⅞]|[½¼¾⅓⅔⅛⅜⅝⅞]|\d+(?:\.\d+)?/g, function (tok) {
+          var n = parse(tok);
+          return n === null ? tok : fmt(n * factor);
+        });
       }
 
       document.querySelectorAll('.scale-btn').forEach(function (btn) {
@@ -495,7 +496,15 @@
           btn.classList.add('active');
           var factor = parseFloat(btn.dataset.scale);
           document.querySelectorAll('.amount[data-amount]').forEach(function (el) {
-            el.textContent = scaleAmt(el.dataset.amount, factor);
+            // Ingredients that don't scale linearly (e.g. yeast) carry a
+            // data-scale-overrides JSON map of factor -> display amount.
+            var ov = null;
+            try { ov = el.dataset.scaleOverrides ? JSON.parse(el.dataset.scaleOverrides) : null; } catch (e) {}
+            if (ov && ov[btn.dataset.scale]) {
+              el.textContent = ov[btn.dataset.scale];
+            } else {
+              el.textContent = scaleAmt(el.dataset.amount, factor);
+            }
           });
         });
       });
